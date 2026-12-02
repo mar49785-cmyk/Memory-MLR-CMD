@@ -19,6 +19,11 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    try:
+        logic_student.crea_baraja(args.rows, args.cols)
+    except ValueError as exc:
+        print(f"Error en el tamaño del tablero: {exc}")
+        return
     ui = MemoryUI(logic_student, memory_stats, jugador=args.jugador)
     ui.run(rows=args.rows, cols=args.cols)
 

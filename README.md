@@ -16,6 +16,30 @@ que el Control 2**. El hito tiene dos partes:
 > `memory-<nombre del grupo>.zip` y subidlo al formulario de ev.us.es.
 > **Fecha límite: jueves 10 de diciembre.** Basta con que lo suba una persona del grupo.
 
+## Miembros del equipo
+- Mar López Requena
+- Cayetana Muñoz Domínguez
+
+## Bonus llevados a cabo:
+
+- ruff y pylint:
+  1. Abrir una nueva terminal
+  2. Instalar `ruff y pylint` si aún no lo tienes:
+    ```bash
+    python -m pip install ruff pylint
+    ```
+  3. Ejecuta el motor con:
+   ```bash
+   ruff check .
+   pylint logic_student.py memory_stats.py memory_stats_test.py  
+   ```
+
+- Validación previa del tamaño de tablero (--rows y --cols) al iniciar game.py para comprobar que es válido antes de empezar la partida (presente en el main de game.py).
+
+- Función de marcador persistente en memory_stats.py:
+  Hemos añadido al final de memory_stats.py una función nueva (sin alterar las 5 obligatorias ni la NamedTuple) que resume las partidas guardadas de un jugador en data/mis_paridas.csv
+
+
 ## Cómo se evalúa este hito
 
 Este hito **no puntúa por sí solo**. Cumple dos funciones:

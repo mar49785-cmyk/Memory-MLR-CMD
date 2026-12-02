@@ -98,8 +98,22 @@ def descubre_carta(partida: dict, fila: int, columna: int) -> bool:
     - la carta no está OCULTA (ya está visible o encontrada), o
     - ya hay dos cartas pendientes.
     """
-    # TODO
-    raise NotImplementedError
+    tablero = partida["tablero"]
+    if (
+        fila < 0
+        or fila >= partida["filas"]
+        or columna < 0
+        or columna >= partida["columnas"]
+    ):
+        return False
+    carta = tablero[fila][columna]
+    if carta["estado"] != OCULTA:
+        return False
+    if len(partida["pendientes"]) >= 2:
+        return False
+    carta["estado"] = VISIBLE
+    partida["pendientes"].append((fila, columna))
+    return True
 
 
 def resuelve_turno(partida: dict) -> bool:
@@ -110,9 +124,29 @@ def resuelve_turno(partida: dict) -> bool:
     - En los dos casos "movimientos" sube en 1 y "pendientes" queda vacía.
 
     Lanza `ValueError` si no hay exactamente dos cartas pendientes.
+
     """
-    # TODO
-    raise NotImplementedError
+    if len(partida["pendientes"]) != 2:
+        raise ValueError("Debe haber exactamente dos cartas pendientes para resolver el turno")
+    fila1, col1 = partida["pendientes"][0]
+    fila2, col2 = partida["pendientes"][1]
+    carta1 = partida["tablero"][fila1][col1]
+    carta2 = partida["tablero"][fila2][col2]
+
+    if carta1["simbolo"] == carta2["simbolo"]:
+        carta1["estado"] = ENCONTRADA
+        carta2["estado"] = ENCONTRADA
+        partida["parejas"] += 1
+        es_pareja = True
+    else:
+        carta1["estado"] = OCULTA
+        carta2["estado"] = OCULTA
+        es_pareja = False
+
+    partida["movimientos"] += 1
+    partida["pendientes"].clear()
+    return es_pareja
+        
 
 
 def ha_ganado(partida: dict) -> bool:
